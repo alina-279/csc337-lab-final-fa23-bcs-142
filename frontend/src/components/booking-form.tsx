@@ -35,8 +35,8 @@ export function BookingForm({ initialResourceId = "" }: { initialResourceId?: st
   });
 
   return (
-    <section aria-labelledby="new-booking" className="panel p-6">
-      <h2 id="new-booking" className="text-xl font-semibold">
+    <section aria-labelledby="new-booking" className="panel p-6 lg:sticky lg:top-6">
+      <h2 id="new-booking" className="text-2xl font-bold tracking-tight">
         New booking
       </h2>
       <form noValidate onSubmit={onSubmit} className="mt-5 grid gap-4">
@@ -78,13 +78,13 @@ export function BookingForm({ initialResourceId = "" }: { initialResourceId?: st
         </Field>
 
         {createBooking.isError && (
-          <div role="alert" className="rounded-md border border-danger bg-danger-soft p-4 text-danger">
+          <div role="alert" className="rounded-lg border border-danger bg-danger-soft p-4 text-danger">
             <p className="font-semibold">Booking not made</p>
             <p className="mt-1">{createBooking.error.message}</p>
           </div>
         )}
         {createBooking.isSuccess && (
-          <p role="status" className="rounded-md bg-brand-soft p-4 text-brand-dark">
+          <p role="status" className="rounded-lg bg-free-soft p-4 text-free">
             Booking requested. Staff will confirm it.
           </p>
         )}
@@ -100,7 +100,7 @@ export function BookingForm({ initialResourceId = "" }: { initialResourceId?: st
 function Field(props: { label: string; name: string; error?: string; children: React.ReactNode }) {
   return (
     <div>
-      <label htmlFor={props.name} className="mb-1 block font-medium">
+      <label htmlFor={props.name} className="mb-1.5 block font-semibold">
         {props.label}
       </label>
       {props.children}

@@ -34,9 +34,9 @@ export default async function ResourcesPage({ searchParams }: Props) {
 
   return (
     <>
-      <h1 className="text-3xl font-semibold tracking-tight">Equipment</h1>
+      <h1 className="page-title">Equipment</h1>
 
-      <form action="/resources" role="search" className="mt-6 flex max-w-xl gap-2">
+      <form action="/resources" role="search" className="mt-8 flex max-w-xl gap-2">
         <label htmlFor="q" className="sr-only">
           Search equipment by name
         </label>
@@ -66,7 +66,7 @@ export default async function ResourcesPage({ searchParams }: Props) {
       </p>
 
       {data.length > 0 ? (
-        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {data.map((resource) => (
             <li key={resource.id}>
               <ResourceCard resource={resource} />

@@ -28,7 +28,7 @@ export default async function StaffPage() {
 
   return (
     <>
-      <h1 className="text-3xl font-semibold tracking-tight">All bookings</h1>
+      <h1 className="page-title">All bookings</h1>
       <StaffBookings bookings={data} />
     </>
   );

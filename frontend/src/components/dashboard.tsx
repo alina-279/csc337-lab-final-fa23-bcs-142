@@ -22,7 +22,7 @@ export function Dashboard() {
   }
 
   return (
-    <div className="mt-6 grid items-start gap-6 lg:grid-cols-[22rem_1fr]">
+    <div className="mt-8 grid items-start gap-8 lg:grid-cols-[22rem_1fr]">
       <BookingForm initialResourceId={resourceId} />
       <BookingList />
     </div>

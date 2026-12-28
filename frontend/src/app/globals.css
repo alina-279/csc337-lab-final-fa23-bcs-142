@@ -1,47 +1,76 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-plex-sans);
-  --font-mono: var(--font-plex-mono);
+  --font-sans: var(--font-public-sans);
 }
 
+/* Colours come from the bench: graphite cases, meter yellow and a green scope trace. */
 @theme {
-  --color-page: #f3f5f4;
-  --color-ink: #16241f;
-  --color-muted: #55645e;
-  --color-line: #d3dad6;
-  --color-brand: #0b5d47;
-  --color-brand-dark: #084635;
-  --color-brand-soft: #dcece5;
+  --color-page: #f3f5f7;
+  --color-ink: #191d23;
+  --color-ink-soft: #2c333d;
+  --color-muted: #545e6a;
+  --color-line: #d9dfe6;
+  --color-sun: #ffc933;
+  --color-sun-dark: #f2b705;
+  --color-free: #0b6a44;
+  --color-free-soft: #def3e7;
   --color-danger: #a32020;
-  --color-danger-soft: #fbe9e7;
-  --color-warn: #7a4b00;
-  --color-warn-soft: #fcefd2;
+  --color-danger-soft: #fdeae8;
+  --color-warn: #744600;
+  --color-warn-soft: #fff0c7;
 }
 
 @layer base {
   body {
     @apply bg-page font-sans text-ink antialiased;
   }
+  h1,
+  h2,
+  h3 {
+    @apply text-balance;
+  }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-brand;
+    @apply outline-3 outline-offset-2 outline-[#1d5fd1];
   }
 }
 
 @layer components {
   .btn {
-    @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md bg-brand px-5 font-medium text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-lg bg-sun px-5 font-semibold text-ink transition-colors hover:bg-sun-dark disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-dark {
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-lg bg-ink px-5 font-semibold text-white transition-colors hover:bg-ink-soft;
   }
   .btn-quiet {
-    @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md border border-line bg-white px-4 font-medium hover:border-brand hover:text-brand disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-[#b9c2cc] bg-white px-4 font-semibold transition-colors hover:border-ink disabled:cursor-not-allowed disabled:opacity-60;
   }
   .field {
-    @apply min-h-11 w-full rounded-md border border-[#8b9891] bg-white px-3 py-2 aria-invalid:border-danger;
+    @apply min-h-12 w-full rounded-lg border border-[#87919d] bg-white px-3 py-2 aria-invalid:border-danger;
   }
   .panel {
-    @apply rounded-lg border border-line bg-white;
+    @apply rounded-2xl border border-line bg-white;
   }
   .link {
-    @apply font-medium text-brand underline underline-offset-4 hover:text-brand-dark;
+    @apply font-semibold underline decoration-sun-dark decoration-2 underline-offset-4 hover:decoration-ink;
+  }
+  .page-title {
+    @apply text-4xl font-bold tracking-tight sm:text-5xl;
+  }
+}
+
+/* The scope draws its trace once when the home page opens. */
+@media (prefers-reduced-motion: no-preference) {
+  .scope-trace {
+    stroke-dasharray: 1;
+    animation: draw-trace 1.6s ease-out both;
+  }
+  @keyframes draw-trace {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
   }
 }

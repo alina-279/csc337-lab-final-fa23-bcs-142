@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { EquipmentArt } from "@/components/equipment-art";
 import { Availability } from "@/components/resource-card";
 import { getResource, getResources } from "@/lib/api";
 
@@ -42,23 +43,26 @@ export default async function ResourcePage(props: Props) {
       <Link href="/resources" className="link">
         All equipment
       </Link>
-      <article className="panel mt-4 p-6 sm:p-10">
-        <h1 className="text-3xl font-semibold tracking-tight">{resource.name}</h1>
-        <p className="mt-2 max-w-prose text-lg text-muted">{resource.description}</p>
-        <div className="mt-5">
-          <Availability resource={resource} />
+      <article className="mt-6 grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+        <EquipmentArt name={resource.name} className="w-full" />
+        <div>
+          <h1 className="page-title">{resource.name}</h1>
+          <p className="mt-3 text-lg text-muted">{resource.description}</p>
+          <div className="mt-6 text-lg">
+            <Availability resource={resource} />
+          </div>
+          <dl className="mt-8 divide-y divide-line border-y border-line">
+            {details.map(([label, value]) => (
+              <div key={label} className="flex justify-between gap-4 py-3">
+                <dt className="text-muted">{label}</dt>
+                <dd className="text-right font-semibold">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <Link href={`/dashboard?resource=${resource.id}`} className="btn mt-8 max-sm:w-full">
+            Book this equipment
+          </Link>
         </div>
-        <dl className="mt-8 grid gap-6 border-t border-line pt-6 sm:grid-cols-3">
-          {details.map(([label, value]) => (
-            <div key={label}>
-              <dt className="text-sm text-muted">{label}</dt>
-              <dd className="mt-1 font-medium">{value}</dd>
-            </div>
-          ))}
-        </dl>
-        <Link href={`/dashboard?resource=${resource.id}`} className="btn mt-8">
-          Book this equipment
-        </Link>
       </article>
     </>
   );

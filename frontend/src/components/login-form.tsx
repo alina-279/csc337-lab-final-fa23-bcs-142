@@ -45,7 +45,7 @@ export function LoginForm() {
   return (
     <form onSubmit={onSubmit} className="mt-6 grid gap-5">
       <div>
-        <label htmlFor="username" className="mb-1 block font-medium">
+        <label htmlFor="username" className="mb-1.5 block font-semibold">
           Username
         </label>
         <input
@@ -58,7 +58,7 @@ export function LoginForm() {
         />
       </div>
       <div>
-        <label htmlFor="password" className="mb-1 block font-medium">
+        <label htmlFor="password" className="mb-1.5 block font-semibold">
           Password
         </label>
         <input
@@ -71,7 +71,7 @@ export function LoginForm() {
         />
       </div>
       {error && (
-        <p role="alert" className="rounded-md bg-danger-soft p-3 text-danger">
+        <p role="alert" className="rounded-lg bg-danger-soft p-3 text-danger">
           {error}
         </p>
       )}
