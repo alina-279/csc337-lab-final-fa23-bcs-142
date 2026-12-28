@@ -5,6 +5,8 @@ CSC337 Advanced Web Technologies, Lab Final. **Alina Hassan, FA23-BCS-142**, Var
 - `frontend/`: Next.js App Router, TypeScript, Tailwind CSS, TanStack Query, NextAuth, pino
 - `backend/`: the midterm Express and PostgreSQL API, extended with the `/api/v1` routes from the final paper
 
+**Live site:** https://campus-lab-booking.vercel.app ([health check](https://campus-lab-booking.vercel.app/api/health))
+
 Test users: `student1` / `pass1234` and `staff1` / `pass1234`
 
 ## Where to find each question
